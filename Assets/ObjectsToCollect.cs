@@ -11,9 +11,11 @@ public class ObjectsToCollect : MonoBehaviour
 	// Update is called once per frame
     void OnTriggerEnter(Collider plyr)
     {
-        if (plyr.gameObject.tag == "Player")
-            objects--;
-        gameObject.SetActive(false);
+         if (plyr.gameObject.tag == "Player")
+         {
+             FindAnyObjectByType<LootCollected>().AddLoot();
+             gameObject.SetActive(false);
+         }
     }
 }
 
